@@ -1,198 +1,132 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Code2, 
-  Palette, 
-  Film, 
-  Search, 
-  Cpu, 
-  Layers 
-} from 'lucide-react';
-import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { SKILLS_DATA } from '../data/portfolioData';
+import { Sparkles, PenTool, Flame, Cpu, CheckCircle2 } from 'lucide-react';
 
 export const SkillsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeTab, setActiveTab] = useState<'All' | 'Design' | 'Creative' | 'Technology'>('All');
 
-  const categoryIcons: Record<string, React.ElementType> = {
-    cybersecurity: ShieldCheck,
-    webdev: Code2,
-    graphicdesign: Palette,
-    videoediting: Film
+  const filteredGroups = activeTab === 'All'
+    ? SKILLS_DATA
+    : SKILLS_DATA.filter((group) => group.category === activeTab);
+
+  const getCategoryIcon = (category: string) => {
+    switch (category) {
+      case 'Design':
+        return <PenTool className="w-5 h-5 text-[#FF6A00]" />;
+      case 'Creative':
+        return <Flame className="w-5 h-5 text-[#FF6A00]" />;
+      case 'Technology':
+      default:
+        return <Cpu className="w-5 h-5 text-[#FF6A00]" />;
+    }
   };
 
-  // Filter skills based on category and search
-  const filteredCategories = SKILL_CATEGORIES.filter((cat) => {
-    if (activeCategory === 'all') return true;
-    return cat.id === activeCategory;
-  });
-
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-[#080B12]/80 border-t border-white/5">
-      {/* Glow backgrounds */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="skills"
+      className="relative w-full bg-[#F4F0EC] py-24 sm:py-32 overflow-hidden bg-warm-grid"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 border-b border-[#151515]/15 pb-8 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono uppercase tracking-wider mb-3">
-              <Cpu size={12} />
-              <span>Technical & Creative Stack</span>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-8 h-[2px] bg-[#FF6A00]" />
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#FF6A00]">
+                CAPABILITIES & TOOLSET
+              </span>
             </div>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
-              Skills & Technologies
+            <h2 className="font-display font-extrabold text-4xl sm:text-6xl text-[#151515] uppercase tracking-tight">
+              SKILLS & DISCIPLINES
             </h2>
-            <p className="text-slate-400 text-base max-w-2xl mt-3">
-              Grounded competency across ethical cybersecurity, modern web development, visual graphic craft, and cinematic video editing.
-            </p>
           </div>
 
-          {/* Search bar */}
-          <div className="relative w-full md:w-72">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skill or tool..."
-              className="w-full bg-[#101522] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors"
-            />
-          </div>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-white/10">
-          <button
-            onClick={() => setActiveCategory('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-medium transition-all ${
-              activeCategory === 'all'
-                ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md shadow-blue-500/20'
-                : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border border-white/5'
-            }`}
-          >
-            All Disciplines
-          </button>
-
-          {SKILL_CATEGORIES.map((cat) => {
-            const Icon = categoryIcons[cat.id] || Layers;
-            const isSelected = activeCategory === cat.id;
-            return (
+          {/* Interactive Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-[#151515]/5 border border-[#151515]/10">
+            {(['All', 'Design', 'Creative', 'Technology'] as const).map((tab) => (
               <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all ${
-                  isSelected
-                    ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-md shadow-blue-500/20'
-                    : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border border-white/5'
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                  activeTab === tab
+                    ? 'bg-[#151515] text-[#F4F0EC] shadow-sm'
+                    : 'text-[#151515]/70 hover:text-[#FF6A00] hover:bg-[#151515]/5'
                 }`}
               >
-                <Icon size={14} />
-                <span>{cat.name.split('&')[0].trim()}</span>
+                {tab}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* Categories & Skills Grid */}
-        <div className="space-y-12">
-          {filteredCategories.map((category) => {
-            const Icon = categoryIcons[category.id] || Layers;
-            
-            // Filter skills inside category by search query
-            const matchingSkills = category.skills.filter((s) => {
-              if (!searchQuery) return true;
-              const q = searchQuery.toLowerCase();
-              return (
-                s.name.toLowerCase().includes(q) ||
-                s.description.toLowerCase().includes(q) ||
-                s.tags.some((t) => t.toLowerCase().includes(q))
-              );
-            });
-
-            if (matchingSkills.length === 0) return null;
-
-            return (
-              <div key={category.id} className="space-y-6">
-                
-                {/* Category Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+        {/* 3 Categories Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {filteredGroups.map((group) => (
+            <div
+              key={group.category}
+              className="bg-[#151515] text-[#F4F0EC] p-8 sm:p-10 rounded-3xl border border-[#151515] hover:border-[#FF6A00] transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between"
+            >
+              <div>
+                {/* Header */}
+                <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-cyan-400">
-                      <Icon size={20} />
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                      {getCategoryIcon(group.category)}
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-xl sm:text-2xl text-white">
-                        {category.name}
+                      <h3 className="font-display font-extrabold text-2xl text-white tracking-wide uppercase">
+                        {group.category}
                       </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        {category.subtitle}
-                      </p>
+                      <span className="text-[11px] font-mono text-[#FF6A00] uppercase tracking-wider">
+                        {group.skills.length} COMPETENCIES
+                      </span>
                     </div>
                   </div>
-
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10 hidden sm:inline-block">
-                    {category.badge}
-                  </span>
                 </div>
 
-                {/* Skills Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {matchingSkills.map((skill) => (
-                    <div 
+                {/* Subtitle */}
+                <p className="text-xs text-white/60 mb-8 leading-relaxed">
+                  {group.description}
+                </p>
+
+                {/* Skills List */}
+                <div className="space-y-4">
+                  {group.skills.map((skill) => (
+                    <div
                       key={skill.name}
-                      className="glass-card glass-card-hover rounded-2xl p-5 border border-white/10 flex flex-col justify-between"
+                      className="group/item p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#FF6A00]/60 hover:bg-white/[0.08] transition-all duration-200"
                     >
-                      <div>
-                        {/* Skill Title & Level Tag */}
-                        <div className="flex items-start justify-between gap-3 mb-2.5">
-                          <h4 className="font-heading font-semibold text-base text-white">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#FF6A00] shrink-0" />
+                          <h4 className="text-sm font-bold text-white group-hover/item:text-[#FF6A00] transition-colors">
                             {skill.name}
                           </h4>
-                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full shrink-0 border ${
-                            skill.level === 'Core Tool' 
-                              ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
-                              : skill.level === 'Practical Competency'
-                              ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30'
-                              : 'bg-purple-500/15 text-purple-400 border-purple-500/30'
-                          }`}>
-                            {skill.level}
-                          </span>
                         </div>
-
-                        {/* Description */}
-                        <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                          {skill.description}
-                        </p>
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-white/70">
+                          {skill.level}
+                        </span>
                       </div>
-
-                      {/* Tool & Tag Badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
-                        {skill.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-xs text-white/50 mt-1 pl-6">
+                        {skill.highlight}
+                      </p>
                     </div>
                   ))}
                 </div>
-
               </div>
-            );
-          })}
-        </div>
 
-        {/* Note on Authenticity */}
-        <div className="mt-12 p-4 rounded-xl bg-[#101522]/90 border border-white/10 text-center">
-          <p className="text-xs text-slate-400 font-mono">
-            * All listed skills represent verified, practical competencies actively studied and applied in projects and authorized test environments. No arbitrary percentage scores.
-          </p>
+              {/* Bottom Footer Indicator */}
+              <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/50">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FF6A00]" />
+                  Verified Hands-On Practice
+                </span>
+                <span className="font-mono text-[10px]">2026</span>
+              </div>
+
+            </div>
+          ))}
         </div>
 
       </div>

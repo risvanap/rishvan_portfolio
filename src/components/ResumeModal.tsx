@@ -1,13 +1,6 @@
-import React from 'react';
-import { 
-  X, 
-  Printer, 
-  Mail, 
-  Phone, 
-  Globe 
-} from 'lucide-react';
-import { PERSONAL_INFO, SKILL_CATEGORIES, PROJECTS, JOURNEY_MILESTONES } from '../data/portfolioData';
-import { LinkedinIcon, InstagramIcon } from './Icons';
+import React, { useEffect } from 'react';
+import { PERSONAL_INFO, SKILLS_DATA, FEATURED_PROJECTS } from '../data/portfolioData';
+import { X, Download, Printer, Mail, Phone, MapPin } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -15,17 +8,16 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
-  React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
+  useEffect(() => {
     if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      return () => window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
     }
-  }, [isOpen, onClose]);
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -33,142 +25,158 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
     window.print();
   };
 
+  const handleDownloadCV = () => {
+    // Creates a printable text/document file or triggers download of resume PDF
+    const link = document.createElement('a');
+    link.href = PERSONAL_INFO.cvDownloadPath;
+    link.download = 'RISHVAN_A_P_RESUME.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
-    <div 
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-fade-in-down"
-      onClick={onClose}
-    >
-      <div 
-        className="relative w-full max-w-4xl bg-[#0d1322] border border-white/15 rounded-3xl overflow-hidden shadow-2xl shadow-black my-8 flex flex-col max-h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Top Control Bar */}
-        <div className="bg-[#101522] px-6 py-4 border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">
-              Curriculum Vitae / Resume
-            </span>
-            <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-slate-400 font-mono">
-              {PERSONAL_INFO.name}
-            </span>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto">
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
+      />
+
+      {/* Modal Container */}
+      <div className="relative w-full max-w-4xl bg-[#1E1E1E] border border-white/20 text-[#F4F0EC] rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col my-auto">
+        
+        {/* Modal Controls Bar */}
+        <div className="p-5 sm:p-6 bg-[#151515] border-b border-white/10 flex items-center justify-between sticky top-0 z-20">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#FF6A00] text-[#151515] font-display font-extrabold flex items-center justify-center text-sm">
+              R.
+            </div>
+            <div>
+              <p className="text-xs font-mono text-[#FF6A00] uppercase tracking-wider">
+                CURRICULUM VITAE
+              </p>
+              <h2 className="font-display font-bold text-white text-base sm:text-lg">
+                {PERSONAL_INFO.name} — {PERSONAL_INFO.title}
+              </h2>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md transition-colors"
-              title="Print or Save as PDF"
+              onClick={handleDownloadCV}
+              className="px-4 py-2 rounded-full bg-[#FF6A00] hover:bg-[#E55F00] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md transition-colors"
             >
-              <Printer size={14} />
-              <span>Print / Save PDF</span>
+              <Download className="w-3.5 h-3.5" />
+              <span>DOWNLOAD CV</span>
             </button>
-
+            <button
+              onClick={handlePrint}
+              className="hidden sm:flex p-2 rounded-full bg-white/5 hover:bg-white/15 text-white/80 transition-colors"
+              title="Print Resume"
+            >
+              <Printer className="w-4 h-4" />
+            </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors"
-              aria-label="Close resume preview"
+              className="p-2 rounded-full bg-white/5 hover:bg-white/15 text-white/80 transition-colors ml-2"
+              aria-label="Close Resume Modal"
             >
-              <X size={18} />
+              <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Printable Resume Document Canvas */}
-        <div className="p-6 sm:p-10 overflow-y-auto space-y-8 bg-[#090d17] text-slate-200 text-xs">
+        {/* Printable/Scrollable Resume Sheet */}
+        <div className="p-8 sm:p-12 overflow-y-auto space-y-10 bg-[#171717] font-body text-white/90">
           
-          {/* Header */}
-          <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img
-                src={PERSONAL_INFO.profileImage}
-                alt="Rishvan A P"
-                className="w-16 h-16 rounded-2xl object-cover object-[center_18%] border-2 border-cyan-400 shadow-md shrink-0"
-              />
-              <div>
-                <h1 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight">
-                  {PERSONAL_INFO.name}
-                </h1>
-                <p className="text-sm text-cyan-400 font-mono mt-0.5">
-                  {PERSONAL_INFO.title}
-                </p>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  {PERSONAL_INFO.location}
-                </p>
-              </div>
+          {/* Header Section */}
+          <div className="border-b border-white/15 pb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+            <div>
+              <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight">
+                {PERSONAL_INFO.name}
+              </h1>
+              <p className="font-display font-bold text-lg text-[#FF6A00] tracking-wide mt-1">
+                {PERSONAL_INFO.title}
+              </p>
+              <p className="text-xs font-medium text-white/60 uppercase tracking-widest mt-1">
+                Ethical Hacker • Graphic Designer • Video Editor • Web Developer
+              </p>
             </div>
 
-            <div className="text-right space-y-1 font-mono text-[11px] text-slate-400">
-              <div className="flex items-center sm:justify-end gap-1.5">
-                <Mail size={12} className="text-cyan-400" />
+            <div className="text-xs space-y-1.5 sm:text-right text-white/70">
+              <p className="flex sm:justify-end items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#FF6A00]" />
+                <span>{PERSONAL_INFO.location}</span>
+              </p>
+              <p className="flex sm:justify-end items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#FF6A00]" />
                 <span>{PERSONAL_INFO.email}</span>
-              </div>
-              <div className="flex items-center sm:justify-end gap-1.5">
-                <Phone size={12} className="text-cyan-400" />
+              </p>
+              <p className="flex sm:justify-end items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#FF6A00]" />
                 <span>{PERSONAL_INFO.phone}</span>
-              </div>
-              <div className="flex items-center sm:justify-end gap-2 pt-1">
-                <a
-                  href={PERSONAL_INFO.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-cyan-400 border border-white/10 transition-colors"
-                  aria-label="GitHub Profile"
-                  title="GitHub"
-                >
-                  <Globe size={13} className="text-cyan-400" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-blue-400 border border-white/10 transition-colors"
-                  aria-label="LinkedIn Profile"
-                  title="LinkedIn"
-                >
-                  <LinkedinIcon size={13} className="text-blue-400" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-pink-400 border border-white/10 transition-colors"
-                  aria-label="Instagram Profile"
-                  title="Instagram"
-                >
-                  <InstagramIcon size={13} className="text-pink-400" />
-                </a>
-              </div>
+              </p>
             </div>
           </div>
 
-          {/* Professional Summary */}
+          {/* Professional Statement */}
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold border-b border-white/10 pb-1 mb-2">
-              Professional Profile
-            </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              {PERSONAL_INFO.aboutParagraph}
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF6A00] mb-3 border-l-2 border-[#FF6A00] pl-3">
+              EXECUTIVE PROFILE
+            </h3>
+            <p className="text-sm leading-relaxed text-white/80">
+              {PERSONAL_INFO.bio}
             </p>
           </div>
 
-          {/* Core Competencies Matrix */}
+          {/* Core Competencies */}
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold border-b border-white/10 pb-1 mb-3">
-              Core Technical & Creative Competencies
-            </h2>
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF6A00] mb-4 border-l-2 border-[#FF6A00] pl-3">
+              CORE SPECIALIZATIONS & SKILLS
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {SKILLS_DATA.map((grp) => (
+                <div key={grp.category} className="p-4 rounded-xl bg-white/5 border border-white/10">
+                  <p className="font-display font-bold text-white text-sm uppercase mb-3 text-[#FF6A00]">
+                    {grp.category}
+                  </p>
+                  <ul className="space-y-2 text-xs text-white/75">
+                    {grp.skills.map((s) => (
+                      <li key={s.name} className="flex items-start gap-1.5">
+                        <span className="text-[#FF6A00]">•</span>
+                        <span>{s.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {SKILL_CATEGORIES.map((cat) => (
-                <div key={cat.id} className="p-3.5 rounded-xl bg-white/5 border border-white/5">
-                  <div className="font-semibold text-white mb-1.5 text-xs flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    <span>{cat.name}</span>
+          {/* Featured Works & Case Studies */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-[#FF6A00] mb-4 border-l-2 border-[#FF6A00] pl-3">
+              SELECT PROJECTS & CASE STUDIES
+            </h3>
+            <div className="space-y-4">
+              {FEATURED_PROJECTS.map((p) => (
+                <div key={p.id} className="p-4 rounded-xl bg-white/5 border border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                    <p className="font-display font-bold text-white text-base">
+                      {p.title}
+                    </p>
+                    <span className="text-[11px] font-mono text-[#FF6A00] font-semibold">
+                      {p.status}
+                    </span>
                   </div>
-                  <div className="flex flex-wrap gap-1">
-                    {cat.skills.map((s) => (
-                      <span key={s.name} className="px-1.5 py-0.5 rounded bg-black/40 text-[10px] text-slate-300 font-mono">
-                        {s.name}
+                  <p className="text-xs text-white/70 mb-2">
+                    {p.shortDescription}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {p.technologies.map((t) => (
+                      <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-white/10 text-white/60">
+                        {t}
                       </span>
                     ))}
                   </div>
@@ -177,51 +185,33 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
           </div>
 
-          {/* Featured Technical & Security Projects */}
-          <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold border-b border-white/10 pb-1 mb-3">
-              Featured Practical Projects & Research Labs
-            </h2>
-
-            <div className="space-y-4">
-              {PROJECTS.map((proj) => (
-                <div key={proj.id} className="border-l-2 border-blue-500/50 pl-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-white text-xs">{proj.title}</span>
-                    <span className="font-mono text-[10px] text-cyan-300 bg-white/5 px-2 py-0.5 rounded">
-                      {proj.status}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
-                    {proj.shortDescription}
-                  </p>
-                  <div className="text-[10px] font-mono text-slate-400 mt-1">
-                    Stack: {proj.technologies.join(', ')}
-                  </div>
-                </div>
-              ))}
+          {/* Education & Values */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10 text-xs">
+            <div>
+              <p className="font-bold text-white uppercase tracking-wider mb-1">EDUCATION & BACKGROUND</p>
+              <p className="text-white/70">Technology & Design Studies</p>
+              <p className="text-white/50">Kerala, India</p>
+            </div>
+            <div>
+              <p className="font-bold text-white uppercase tracking-wider mb-1">DESIGN PHILOSOPHY</p>
+              <p className="text-white/70">“{PERSONAL_INFO.tagline}”</p>
+              <p className="text-[#FF6A00] mt-1">Available for Freelance & Contract Projects</p>
             </div>
           </div>
 
-          {/* Learning Journey & Experience */}
-          <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold border-b border-white/10 pb-1 mb-3">
-              Learning Journey & Key Milestones
-            </h2>
+        </div>
 
-            <div className="space-y-3">
-              {JOURNEY_MILESTONES.map((jm, i) => (
-                <div key={i} className="flex gap-4">
-                  <span className="font-mono text-[11px] text-cyan-400 font-bold shrink-0">{jm.year}</span>
-                  <div>
-                    <span className="font-semibold text-white text-xs block">{jm.title}</span>
-                    <p className="text-[11px] text-slate-300 mt-0.5">{jm.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
+        {/* Modal Footer */}
+        <div className="p-4 bg-[#151515] border-t border-white/10 flex items-center justify-between">
+          <span className="text-xs text-white/50">
+            RISHVAN A P — Portfolio CV 2026
+          </span>
+          <button
+            onClick={onClose}
+            className="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            CLOSE
+          </button>
         </div>
 
       </div>

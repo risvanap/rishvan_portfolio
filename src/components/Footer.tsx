@@ -1,136 +1,114 @@
 import React from 'react';
-import { 
-  ArrowUp, 
-  Mail 
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
+import { ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const currentYear = new Date().getFullYear();
+  const navLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Services', href: '#services' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Contact', href: '#contact' },
+  ];
 
   return (
-    <footer className="bg-[#05070c] border-t border-white/10 text-slate-400 py-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <footer className="relative w-full bg-[#101010] text-[#F4F0EC] pt-20 pb-12 overflow-hidden border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         
-        {/* Top Footer Section */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10 items-start">
-          
-          {/* Logo & Tagline */}
-          <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 p-[1px] flex items-center justify-center">
-                <div className="w-full h-full bg-[#080B12] rounded-[7px] flex items-center justify-center">
-                  <span className="font-heading font-black text-xs text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-                    RAP
-                  </span>
-                </div>
-              </div>
-              <span className="font-heading font-bold text-lg text-white tracking-tight">
+        {/* Top Row: Brand & Back to Top */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-12 border-b border-white/10 gap-8">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <span className="w-9 h-9 rounded-full bg-[#FF6A00] text-[#151515] font-display font-extrabold flex items-center justify-center text-lg">
+                R.
+              </span>
+              <span className="font-display font-extrabold text-2xl tracking-wider text-white">
                 {PERSONAL_INFO.name}
               </span>
             </div>
-
-            <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
-              {PERSONAL_INFO.title}
-            </p>
-
-            <p className="text-xs text-cyan-400 font-mono italic">
-              "{PERSONAL_INFO.tagline}"
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#FF6A00]">
+              “DESIGN. CREATE. INNOVATE.”
             </p>
           </div>
 
-          {/* Quick Nav Links */}
-          <div className="md:col-span-4 grid grid-cols-2 gap-4 text-xs">
-            <div>
-              <span className="font-mono uppercase text-white tracking-wider block mb-2 font-medium">
-                Navigation
-              </span>
-              <ul className="space-y-1.5">
-                <li><a href="#home" className="hover:text-cyan-400 transition-colors">Home</a></li>
-                <li><a href="#about" className="hover:text-cyan-400 transition-colors">About</a></li>
-                <li><a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a></li>
-                <li><a href="#projects" className="hover:text-cyan-400 transition-colors">Projects</a></li>
-              </ul>
+          {/* Back to top button */}
+          <button
+            onClick={scrollToTop}
+            className="group flex items-center gap-3 px-5 py-3 rounded-full bg-white/5 border border-white/15 text-xs font-bold uppercase tracking-wider text-white hover:border-[#FF6A00] hover:text-[#FF6A00] transition-all self-start sm:self-auto"
+          >
+            <span>BACK TO TOP</span>
+            <div className="w-7 h-7 rounded-full bg-white/10 group-hover:bg-[#FF6A00] text-white group-hover:text-[#151515] flex items-center justify-center transition-all">
+              <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
             </div>
-            <div>
-              <span className="font-mono uppercase text-white tracking-wider block mb-2 font-medium">
-                Portfolio
-              </span>
-              <ul className="space-y-1.5">
-                <li><a href="#services" className="hover:text-cyan-400 transition-colors">Services</a></li>
-                <li><a href="#journey" className="hover:text-cyan-400 transition-colors">Journey</a></li>
-                <li><a href="#gallery" className="hover:text-cyan-400 transition-colors">Gallery</a></li>
-                <li><a href="#contact" className="hover:text-cyan-400 transition-colors">Contact</a></li>
-              </ul>
+          </button>
+        </div>
+
+        {/* Middle Navigation & Socials */}
+        <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-white/10">
+          
+          <div className="md:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">
+              QUICK NAVIGATION
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-semibold uppercase tracking-wider text-white/70 hover:text-[#FF6A00] transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Socials & Back to Top */}
-          <div className="md:col-span-3 flex flex-col md:items-end justify-between space-y-4">
-            <div className="flex items-center gap-2">
-              <a
-                href={PERSONAL_INFO.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-600/10 text-slate-400 hover:text-cyan-400 border border-white/10 hover:border-cyan-500/30 transition-all"
-                aria-label="GitHub Profile"
-                title="GitHub: github.com/risvanap"
-              >
-                <GithubIcon size={16} />
-              </a>
-              <a
-                href={PERSONAL_INFO.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-blue-600/10 text-slate-400 hover:text-blue-400 border border-white/10 hover:border-blue-500/30 transition-all"
-                aria-label="LinkedIn Profile"
-                title="LinkedIn: www.linkedin.com/in/rishvanap"
-              >
-                <LinkedinIcon size={16} />
-              </a>
-              <a
-                href={PERSONAL_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-pink-600/10 text-slate-400 hover:text-pink-400 border border-white/10 hover:border-pink-500/30 transition-all"
-                aria-label="Instagram Profile"
-                title="Instagram: https://www.instagram.com/risvan_ap (@risvan_ap)"
-              >
-                <InstagramIcon size={16} />
-              </a>
-              <a
-                href={`mailto:${PERSONAL_INFO.email}`}
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors"
-                aria-label="Email"
-              >
-                <Mail size={16} />
-              </a>
+          <div className="md:col-span-6 md:text-right">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">
+              CONNECT & COLLABORATE
+            </p>
+            <div className="flex flex-wrap md:justify-end gap-4">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#FF6A00] hover:text-white text-white/80 border border-white/10 transition-all"
+                >
+                  {social.name}
+                </a>
+              ))}
             </div>
-
-            <button
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white border border-white/10 text-xs font-mono transition-all"
-              aria-label="Back to top"
-            >
-              <span>Back to Top</span>
-              <ArrowUp size={14} className="text-cyan-400" />
-            </button>
           </div>
 
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p className="font-mono">
-            © {currentYear} {PERSONAL_INFO.name}. All rights reserved.
+        {/* Massive Editorial Monogram Banner */}
+        <div className="py-12 sm:py-16 text-center select-none overflow-hidden">
+          <p className="font-display font-extrabold text-[50px] sm:text-[90px] md:text-[130px] lg:text-[170px] uppercase tracking-tighter text-white/[0.04] leading-none whitespace-nowrap">
+            RISHVAN A P
           </p>
-          <p className="font-mono flex items-center gap-1.5">
-            <span>Built with React, TypeScript & Tailwind CSS</span>
+        </div>
+
+        {/* Bottom Copyright & Credits */}
+        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4 pt-4">
+          <p>
+            © {new Date().getFullYear()} RISHVAN A P. All rights reserved.
+          </p>
+          <div className="flex items-center gap-2">
+            <span>Crafted with</span>
+            <span className="text-[#FF6A00] font-bold">Design Precision</span>
+            <span>&</span>
+            <span className="text-white font-mono">Modern Code</span>
+          </div>
+          <p className="text-[11px] text-white/40">
+            Kerala, India
           </p>
         </div>
 

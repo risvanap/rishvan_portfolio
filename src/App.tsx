@@ -2,32 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
-import { SkillsSection } from './components/SkillsSection';
-import { ProjectsSection } from './components/ProjectsSection';
 import { ServicesSection } from './components/ServicesSection';
-import { JourneySection } from './components/JourneySection';
-import { CreativeGallery } from './components/CreativeGallery';
+import { ProjectsSection } from './components/ProjectsSection';
+import { SkillsSection } from './components/SkillsSection';
+import { WorkProcess } from './components/WorkProcess';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ResumeModal } from './components/ResumeModal';
 import { ProjectModal } from './components/ProjectModal';
-import { LightboxModal } from './components/LightboxModal';
-import type { Project, CreativeItem } from './data/portfolioData';
-import { CREATIVE_GALLERY_ITEMS } from './data/portfolioData';
+import { ResumeModal } from './components/ResumeModal';
+import type { Project } from './data/portfolioData';
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedCreativeItem, setSelectedCreativeItem] = useState<CreativeItem | null>(null);
   const [preselectedService, setPreselectedService] = useState<string>('');
 
-  // Scrollspy to accurately track active section for Navbar highlight
+  // Scrollspy to accurately update active section for navigation highlight
   useEffect(() => {
-    const sections = ['home', 'about', 'skills', 'projects', 'services', 'journey', 'gallery', 'contact'];
-    
+    const sections = ['home', 'about', 'services', 'projects', 'skills', 'process', 'contact'];
+
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 240;
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -50,52 +46,52 @@ export const App: React.FC = () => {
     setPreselectedService(serviceTitle);
   };
 
-  const handleSelectCreativeIndex = (index: number) => {
-    if (index >= 0 && index < CREATIVE_GALLERY_ITEMS.length) {
-      setSelectedCreativeItem(CREATIVE_GALLERY_ITEMS[index]);
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#080B12] text-[#F8FAFC] font-body selection:bg-blue-600/30 selection:text-cyan-300 relative">
+    <div className="min-h-screen bg-[#F4F0EC] text-[#151515] font-body selection:bg-[#FF6A00] selection:text-white relative antialiased">
       
-      {/* Sticky Responsive Navbar */}
+      {/* Sticky Editorial Navbar */}
       <Navbar 
         activeSection={activeSection}
         onOpenResume={() => setIsResumeOpen(true)}
       />
 
-      {/* Main Content Sections */}
+      {/* Main Portfolio Sections */}
       <main>
+        {/* Hero Section (Section 4) */}
         <Hero />
+
+        {/* About Me Section (Section 5) */}
         <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
-        <SkillsSection />
-        <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+
+        {/* Services Section (Section 6) */}
         <ServicesSection onSelectServiceForQuote={handleSelectServiceForQuote} />
-        <JourneySection />
-        <CreativeGallery onSelectItem={(item) => setSelectedCreativeItem(item)} />
+
+        {/* Featured Projects (Section 7) */}
+        <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+
+        {/* Skills Section (Section 8) */}
+        <SkillsSection />
+
+        {/* Work Process (Section 9) */}
+        <WorkProcess />
+
+        {/* Contact Section (Section 10) */}
         <ContactSection preselectedService={preselectedService} />
       </main>
 
-      {/* Footer */}
+      {/* Footer (Section 11) */}
       <Footer />
 
-      {/* Modals */}
-      <ResumeModal 
-        isOpen={isResumeOpen} 
-        onClose={() => setIsResumeOpen(false)} 
-      />
-
+      {/* Interactive Case Study Modal */}
       <ProjectModal 
         project={selectedProject} 
         onClose={() => setSelectedProject(null)} 
       />
 
-      <LightboxModal
-        item={selectedCreativeItem}
-        items={CREATIVE_GALLERY_ITEMS}
-        onClose={() => setSelectedCreativeItem(null)}
-        onSelectIndex={handleSelectCreativeIndex}
+      {/* Interactive CV Modal */}
+      <ResumeModal 
+        isOpen={isResumeOpen} 
+        onClose={() => setIsResumeOpen(false)} 
       />
 
     </div>
