@@ -57,6 +57,17 @@
   color: transparent;
 }
 
+.hero-outline-text {
+  -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+@media (min-width: 768px) {
+  .hero-outline-text {
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.95);
+  }
+}
+
 /* Subtle warm background grid */
 .bg-warm-grid {
   background-size: 60px 60px;
