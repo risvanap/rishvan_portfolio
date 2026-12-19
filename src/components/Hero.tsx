@@ -12,11 +12,11 @@ export const Hero: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 w-full relative z-10 flex-1 flex flex-col justify-center md:justify-end">
 
         {/* Mobile-only Top Headline: sits above portrait in normal flow to prevent overlap */}
-        <div className="flex md:hidden items-center justify-between w-full px-1 mb-2 select-none pointer-events-none">
-          <span className="font-display font-extrabold text-[clamp(44px,13.5vw,68px)] tracking-tight text-[#151515] leading-none whitespace-nowrap">
+        <div className="flex md:hidden items-center justify-between w-full px-1 mt-1 mb-0 select-none pointer-events-none">
+          <span className="font-display font-extrabold text-[clamp(46px,14vw,68px)] tracking-tight text-[#151515] leading-none whitespace-nowrap">
             I'M A
           </span>
-          <span className="font-display font-extrabold text-[clamp(44px,13.5vw,68px)] tracking-tight text-[#151515] leading-none whitespace-nowrap">
+          <span className="font-display font-extrabold text-[clamp(46px,14vw,68px)] tracking-tight text-[#151515] leading-none whitespace-nowrap">
             UI/UX
           </span>
         </div>
@@ -39,7 +39,7 @@ export const Hero: React.FC = () => {
 
             {/* Orange Geometric Asterisk Behind Left Torso / Shoulder */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-              <div className="w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] md:w-[580px] md:h-[580px] -translate-x-4 sm:-translate-x-10 md:-translate-x-14 translate-y-2 md:translate-y-8">
+              <div className="w-[240px] h-[240px] sm:w-[390px] sm:h-[390px] md:w-[580px] md:h-[580px] -translate-x-3 sm:-translate-x-10 md:-translate-x-14 translate-y-2 md:translate-y-8">
                 <svg
                   className="w-full h-full text-[#FF6A00] drop-shadow-xl"
                   viewBox="0 0 200 200"
@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Centerpiece: Rishvan's Grayscale Cutout Standing with Arms Crossed */}
-            <div className="relative z-10 w-[260px] sm:w-[340px] md:w-[430px] lg:w-[480px] flex items-end justify-center pointer-events-none select-none">
+            <div className="relative z-10 w-[215px] sm:w-[320px] md:w-[430px] lg:w-[480px] flex items-end justify-center pointer-events-none select-none">
               <img
                 src={PERSONAL_INFO.heroPortrait}
                 alt="RISHVAN A P - UI/UX Designer"
@@ -66,18 +66,18 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Colossal Bottom Word: "D E S I G N E R" */}
-            <div className="absolute inset-x-0 bottom-2 sm:bottom-5 md:bottom-8 z-20 pointer-events-none select-none flex justify-center">
-              <div className="w-full max-w-[1360px] flex items-center justify-center gap-2 sm:gap-4 md:justify-between px-2 sm:px-6">
-                <span className="font-display font-extrabold text-[clamp(48px,15vw,84px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-[#151515] leading-none">
+            <div className="absolute inset-x-0 bottom-3 sm:bottom-5 md:bottom-8 z-20 pointer-events-none select-none flex justify-center">
+              <div className="w-full max-w-[1360px] flex items-center justify-between px-1 sm:px-6">
+                <span className="font-display font-extrabold text-[clamp(48px,14.5vw,78px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-[#151515] leading-none">
                   DE
                 </span>
 
                 {/* Middle letters overlapping across shirt with crisp white outline stroke */}
-                <span className="font-display font-extrabold text-[clamp(48px,15vw,84px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-transparent leading-none hero-outline-text">
+                <span className="font-display font-extrabold text-[clamp(48px,14.5vw,78px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-transparent leading-none hero-outline-text">
                   SIGN
                 </span>
 
-                <span className="font-display font-extrabold text-[clamp(48px,15vw,84px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-[#151515] leading-none">
+                <span className="font-display font-extrabold text-[clamp(48px,14.5vw,78px)] md:text-[130px] lg:text-[170px] xl:text-[210px] tracking-wide md:tracking-wider text-[#151515] leading-none">
                   ER
                 </span>
               </div>
@@ -97,8 +97,8 @@ export const Hero: React.FC = () => {
                     d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0"
                     fill="none"
                   />
-                  <text className="text-[9.5px] uppercase font-display font-bold tracking-[2.8px] fill-[#151515] md:fill-white">
-                    <textPath href="#circlePathHero">
+                  <text className="text-[8.5px] uppercase font-display font-bold tracking-[2.2px] fill-[#151515] md:fill-white">
+                    <textPath href="#circlePathHero" textLength="212">
                       • SCROLL DOWN • SCROLL DOWN •
                     </textPath>
                   </text>
